@@ -1,0 +1,7 @@
+{
+  "type": "unusual_prehistory:stone_fossil",
+  "biomes": "#unusual_prehistory:has_structure/stone_fossil",
+  "step": "surface_structures",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

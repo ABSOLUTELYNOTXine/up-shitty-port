@@ -1,0 +1,47 @@
+package net.felipe.unusual_prehistory.entity.utils;
+
+import net.felipe.unusual_prehistory.entity.base.PrehistoricMob;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.players.OldUsersConverter;
+import net.minecraft.world.entity.animal.Bucketable;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.Objects;
+import java.util.UUID;
+
+@SuppressWarnings("deprecation")
+public class UP2MobUtils {
+
+    public static void savePrehistoricDataToBucket(PrehistoricMob mob, ItemStack bucket) {
+        Bucketable.saveDefaultDataToBucketTag(mob, bucket);
+        net.minecraft.nbt.CompoundTag compoundTag = bucket.getOrCreateTagElement("BucketEntityTag");
+        compoundTag.putInt("Age", mob.getAge());
+        if (mob.getOwnerUUID() != null) compoundTag.putUUID("Owner", mob.getOwnerUUID());
+    }
+
+    public static void loadPrehistoricDataFromBucket(PrehistoricMob mob, CompoundTag compoundTag) {
+        Bucketable.loadDefaultDataFromBucketTag(mob, compoundTag);
+
+        if (compoundTag.contains("Age")) {
+            mob.setAge(compoundTag.getInt("Age"));
+        }
+
+        if (compoundTag.contains("Owner")) {
+            UUID uuid;
+            if (compoundTag.hasUUID("Owner")) {
+                uuid = compoundTag.getUUID("Owner");
+            } else {
+                String owner = compoundTag.getString("Owner");
+                uuid = OldUsersConverter.convertMobOwnerIfNecessary(Objects.requireNonNull(mob.getServer()), owner);
+            }
+            if (uuid != null) {
+                try {
+                    mob.setOwnerUUID(uuid);
+                    mob.setTame(true);
+                } catch (Throwable throwable) {
+                    mob.setTame(false);
+                }
+            }
+        }
+    }
+}

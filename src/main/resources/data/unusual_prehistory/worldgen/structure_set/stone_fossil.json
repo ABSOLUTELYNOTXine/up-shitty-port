@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "unusual_prehistory:stone_fossil",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "salt": 1132,
+    "separation": 1,
+    "spacing": 2,
+    "type": "minecraft:random_spread"
+  }
+}

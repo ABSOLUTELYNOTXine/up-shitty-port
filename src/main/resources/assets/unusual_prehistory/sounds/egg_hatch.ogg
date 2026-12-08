@@ -1,0 +1,8 @@
+level.playSound(
+    null,
+    pos,
+    UP2Sounds.EGG_HATCH.get(),
+    SoundSource.BLOCKS,
+    0.7F,
+    0.9F + random.nextFloat() * 0.2F
+);
